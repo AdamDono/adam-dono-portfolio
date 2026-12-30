@@ -117,25 +117,6 @@ export class PortfolioComponent implements OnInit {
       privateRepo: true
     },
     {
-      id: 12,
-      title: 'NeroWallet',
-      category: 'UI/UX Design',
-      description: 'A premium Web3 wallet design focusing on a "human-centric" approach to decentralized finance, with warm visuals and simplified transaction flows.',
-      tags: ['Figma', 'Web3', 'Mobile UI', 'FinTech'],
-      imageUrl: '/NeroWallet.png',
-      demoLink: 'https://www.figma.com/design/dA42ujf4s5BhLSdkEnzDD1/nerowallet?node-id=129-200&t=H9zP8P2OwrbZFJsM-0',
-      featured: true,
-      caseStudy: {
-        problem: 'Navigating the complexities of decentralized finance remains a significant barrier for mainstream users, with many wallet interfaces feeling impersonal and intimidating.',
-        solution: 'Designed a more "human" approach to Web3 with the NeroWallet, focusing on warm visual elements and simplified transaction flows without compromising on security.',
-        results: 'A premium mobile experience that feels more like a lifestyle app than a technical tool, encouraging broader adoption of crypto assets.',
-        metrics: [
-          { label: 'UX', value: 'Human', icon: 'ph-user-focus' },
-          { label: 'Trust', value: 'Verified', icon: 'ph-check-circle' }
-        ]
-      }
-    },
-    {
       id: 4,
       title: 'Pace Finance',
       category: 'Web Application',
@@ -208,17 +189,6 @@ export class PortfolioComponent implements OnInit {
       featured: true
     },
     {
-      id: 15,
-      title: 'Binary Trading Bot',
-      category: 'Web Application',
-      description: 'Automated trading bot built with Python that utilizes high-frequency APIs to connect with binary trading platforms and delivers real-time signals and account updates via Telegram. Integrated with the Spike AI token ecosystem.',
-      tags: ['Python', 'API Integration', 'Trading Bot', 'Telegram API', 'Automation'],
-      imageUrl: '/profile-pic.jpg',
-      demoLink: '#',
-      codeLink: 'https://github.com/AdamDono/Chatbox',
-      featured: true
-    },
-    {
       id: 16,
       title: 'Talent Gallery',
       category: 'Web Application',
@@ -229,6 +199,30 @@ export class PortfolioComponent implements OnInit {
       demoLink: 'https://talent.shaper.co.za/',
       featured: true,
       privateRepo: true
+    },
+    {
+      id: 17,
+      title: 'Brosky',
+      category: 'Mobile Applications',
+      description: 'Location-aware men\'s community platform built for men to connect. Features 1-tap daily accountability streaks, live voice huddles, squad event RSVPs, real-time messaging, and dark mode.',
+      tags: ['Flutter', 'Dart', 'Supabase', 'PostgreSQL', 'Riverpod', 'ZegoCloud', 'Firebase FCM'],
+      videoUrl: 'https://youtube.com/shorts/SFZKHeemTB8',
+      imageUrl: '/profile-pic.jpg',
+      apkLink: 'https://drive.google.com/file/d/1oUppGj9TIWNpzAJ4dvZTAIhzZkuDR-S0/view?usp=sharing',
+      codeLink: 'https://github.com/AdamDono/Brosky',
+      featured: true
+    },
+    {
+      id: 18,
+      title: 'Vow',
+      category: 'Mobile Applications',
+      description: 'Dual-mode dating and relationship OS transitioning verified singles into private Couples Mode. Features real-time WebSocket chat, facial liveness, double-blind check-ins, and live date spots.',
+      tags: ['React Native', 'Expo', 'TypeScript', 'Hono', 'PostgreSQL', 'WebSockets', 'Drizzle ORM', 'Tamagui', 'UploadThing'],
+      videoUrl: 'https://youtu.be/YtLZcC9Ljis',
+      imageUrl: '/profile-pic.jpg',
+      apkComingSoon: true,
+      codeLink: 'https://github.com/AdamDono/Vow',
+      featured: true
     }
   ];
 
@@ -306,8 +300,8 @@ export class PortfolioComponent implements OnInit {
 
     let videoId = '';
 
-    // Robust regex to extract ID from various YouTube URL formats
-    const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
+    // Robust regex to extract ID from various YouTube URL formats (including Shorts)
+    const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|shorts\/|watch\?v=|&v=)([^#&?]*).*/;
     const match = url.match(regExp);
 
     if (match && match[2].length === 11) {

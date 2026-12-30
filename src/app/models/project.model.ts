@@ -9,6 +9,8 @@ export interface Project {
   tags: string[];
   category: string; // Project category
   demoLink?: string; // Optional demo link
+  apkLink?: string; // Optional APK download link
+  apkComingSoon?: boolean; // Indicates APK is coming soon
   codeLink?: string; // Optional code link
   link?: string; // Optional project link
   featured?: boolean; // Optional featured flag

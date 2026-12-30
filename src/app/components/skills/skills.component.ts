@@ -61,6 +61,14 @@ export class SkillsComponent {
         { name: "Deployment", icon: "fas fa-server" },
         { name: "Web3", icon: "fab fa-ethereum" }
       ]
+    },
+    {
+      title: "Tools & Collaboration",
+      skills: [
+        { name: "Jira", icon: "fab fa-jira" },
+        { name: "Trello", icon: "fab fa-trello" },
+        { name: "Notion", icon: "fas fa-note-sticky" }
+      ]
     }
   ];
 

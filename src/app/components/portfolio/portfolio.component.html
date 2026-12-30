@@ -75,6 +75,17 @@
               <span>Demo</span>
             </a>
             }
+            @if (project.apkLink) {
+            <a [href]="project.apkLink" target="_blank" rel="noopener noreferrer" class="project-link demo-link">
+              <i class="fab fa-android"></i>
+              <span>Download APK</span>
+            </a>
+            } @else if (project.apkComingSoon) {
+            <span class="project-link code-link disabled">
+              <i class="fas fa-clock"></i>
+              <span>APK Coming Soon</span>
+            </span>
+            }
             @if (project.category === 'Web Application' || (project.codeLink && project.codeLink !== '#')) {
             @if (project.privateRepo) {
             <span class="project-link code-link disabled">
