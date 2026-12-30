@@ -24,56 +24,61 @@
 
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
-  gap: 3rem;
-  margin-top: 4rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+  margin-top: 3rem;
 }
 
 .skill-category {
   background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
-  padding: 3rem;
-  border-radius: 32px;
+  padding: 2rem;
+  border-radius: 28px;
   border: 1px solid var(--glass-border);
   transition: var(--transition-smooth);
 }
 
+/* Bento span: Development (13 skills) spans 2 columns on desktop so row 1 balances cleanly */
+.skill-category:nth-child(2) {
+  grid-column: span 2;
+}
+
 .skill-category:hover {
-  transform: translateY(-8px);
+  transform: translateY(-6px);
   border-color: rgba(0, 168, 163, 0.3);
   box-shadow: var(--shadow-lg);
 }
 
 .category-title {
-  font-size: 1.5rem;
+  font-size: 1.3rem;
   font-weight: 700;
   color: var(--text-primary);
-  margin-bottom: 2.5rem;
+  margin-bottom: 1.5rem;
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.75rem;
 }
 
 .skills-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 1.25rem;
 }
 
 .skill-item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
+  gap: 0.65rem;
   transition: var(--transition-smooth);
 }
 
 .skill-icon-wrapper {
-  width: 64px;
-  height: 64px;
+  width: 54px;
+  height: 54px;
   background: var(--bg-tertiary);
-  border-radius: 18px;
+  border-radius: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -83,8 +88,8 @@
 }
 
 .skill-icon {
-  font-size: 2rem;
-  color: #00cec9;
+  font-size: 1.6rem;
+  color: var(--primary-color);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -179,9 +184,19 @@
   color: var(--text-tertiary);
 }
 
+@media (max-width: 1024px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 768px) {
   .skills-grid {
     grid-template-columns: 1fr;
+  }
+
+  .skill-category:nth-child(2) {
+    grid-column: span 1;
   }
 
   .process-step {
