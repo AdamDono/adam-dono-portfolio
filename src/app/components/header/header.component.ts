@@ -13,6 +13,7 @@ export class HeaderComponent implements OnInit {
   isScrolled = false;
   activeSection: string = 'home';
   isMobileView = false;
+  isLightMode = false;
 
   navItems = [
     { path: 'home', label: 'Home' },
@@ -24,6 +25,7 @@ export class HeaderComponent implements OnInit {
   ];
 
   ngOnInit() {
+    this.initTheme();
     this.checkViewport();
     this.updateActiveSection();
     
@@ -33,6 +35,28 @@ export class HeaderComponent implements OnInit {
         this.isMobileMenuOpen = false;
       }
     });
+  }
+
+  initTheme() {
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'light') {
+      this.isLightMode = true;
+      document.documentElement.setAttribute('data-theme', 'light');
+    } else {
+      this.isLightMode = false;
+      document.documentElement.removeAttribute('data-theme');
+    }
+  }
+
+  toggleTheme() {
+    this.isLightMode = !this.isLightMode;
+    if (this.isLightMode) {
+      document.documentElement.setAttribute('data-theme', 'light');
+      localStorage.setItem('theme', 'light');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+      localStorage.setItem('theme', 'dark');
+    }
   }
 
   checkViewport() {

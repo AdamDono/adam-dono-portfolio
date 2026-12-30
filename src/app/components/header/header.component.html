@@ -18,15 +18,24 @@
       </nav>
     }
 
-    <!-- Mobile Navigation Toggle -->
-    @if (isMobileView) {
-      <button class="mobile-toggle"
-              (click)="toggleMobileMenu()"
-              [attr.aria-expanded]="isMobileMenuOpen"
-              aria-label="Toggle navigation">
-        <span class="hamburger" [class.active]="isMobileMenuOpen"></span>
+    <div class="header-actions">
+      <button class="theme-toggle-btn"
+              (click)="toggleTheme()"
+              [attr.aria-label]="isLightMode ? 'Switch to dark mode' : 'Switch to light mode'"
+              [title]="isLightMode ? 'Switch to Dark Mode' : 'Switch to Light Mode'">
+        <i class="fas" [class.fa-sun]="!isLightMode" [class.fa-moon]="isLightMode"></i>
       </button>
-    }
+
+      <!-- Mobile Navigation Toggle -->
+      @if (isMobileView) {
+        <button class="mobile-toggle"
+                (click)="toggleMobileMenu()"
+                [attr.aria-expanded]="isMobileMenuOpen"
+                aria-label="Toggle navigation">
+          <span class="hamburger" [class.active]="isMobileMenuOpen"></span>
+        </button>
+      }
+    </div>
 
     <!-- Mobile Navigation Menu -->
     @if (isMobileView) {

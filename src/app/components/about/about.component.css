@@ -107,8 +107,8 @@
 
 .service-item:hover {
   transform: translateY(-5px);
-  background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(255, 255, 255, 0.1);
+  background: var(--bg-secondary);
+  border-color: rgba(0, 168, 163, 0.3);
 }
 
 .service-title {

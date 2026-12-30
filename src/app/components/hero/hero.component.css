@@ -156,11 +156,11 @@
 .cta-button.secondary {
   border: 1px solid var(--border-color);
   color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--glass-bg);
 }
 
 .cta-button.secondary:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--bg-tertiary);
   transform: translateY(-5px);
 }
 

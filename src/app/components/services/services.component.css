@@ -42,8 +42,8 @@
 
 .service-card:hover {
   transform: translateY(-12px);
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(0, 206, 201, 0.4);
+  background: var(--bg-secondary);
+  border-color: rgba(0, 168, 163, 0.4);
   box-shadow: var(--shadow-lg);
 }
 

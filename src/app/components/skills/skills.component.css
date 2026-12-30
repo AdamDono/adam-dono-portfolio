@@ -41,7 +41,7 @@
 
 .skill-category:hover {
   transform: translateY(-8px);
-  border-color: rgba(255, 255, 255, 0.15);
+  border-color: rgba(0, 168, 163, 0.3);
   box-shadow: var(--shadow-lg);
 }
 
